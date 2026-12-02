@@ -913,6 +913,9 @@ render();
 // ---------- data (Supabase)
 const SB='https://arzvltufqjyxacghknbz.supabase.co',KEY='sb_publishable_1FL6JytVChw2eLieRfwDJw_JgZUYLy3';
 const TOKEN=(()=>{let t=(new URLSearchParams(location.search).get('k')||'').trim();try{if(t)localStorage.setItem('pt_k',t);else t=localStorage.getItem('pt_k')||'';}catch(e){}return t;})();
+// Ana ekrana eklerken adres token'ı taşısın: manifest'te start_url yok, tarayıcı sayfanın adresini kullanır.
+// Token yalnızca localStorage'dan geldiyse adrese geri yaz (iOS'ta ana ekran uygulaması Safari'nin localStorage'ını görmez).
+if(TOKEN&&!new URLSearchParams(location.search).get('k')){try{const u=new URL(location.href);u.searchParams.set('k',TOKEN);history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch(e){}}
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw {code:'http_'+r.status};return r.json();}
 async function okOrThrow(p){const ok=await p;if(ok!==true)throw {code:'invalid_argument'};return ok;}
 S.db={doc:(path)=>({set:(body)=>{
