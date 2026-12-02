@@ -111,8 +111,8 @@ async function test(name,fn){try{await fn();console.log('✓ '+name);}catch(e){f
     assert.deepEqual(await page.locator('.kq').evaluateAll(a=>a.map(e=>e.dataset.kq)),['bar','dambil','kablo'],'her tür için tek soru, yalnız bar/dambıl/makine/kablo');
     const q=card(page,'Dambıl Curl').locator('.kq');assert.equal(one(await q.locator('span').innerText()),'Bu salonda dambıl ağırlıkları kaçar kilo artıyor?');
     assert.deepEqual(await q.locator('button').allInnerTexts(),['1','2','2,5','Bilmiyorum']);
-    assert.deepEqual(await card(page,'Bench Press').locator('.kq button').allInnerTexts(),['2,5','5','Bilmiyorum']);
-    assert.deepEqual(await card(page,'Kablo Yana Açış').locator('.kq button').allInnerTexts(),['1,25','2,5','5','Bilmiyorum']);
+    assert.deepEqual(await card(page,'Bench Press').locator('.kq button').allInnerTexts(),['1,25','2,5','5','Bilmiyorum']);
+    assert.deepEqual(await card(page,'Kablo Yana Açış').locator('.kq button').allInnerTexts(),['1,25','2','2,5','5','Bilmiyorum']);
     assert.equal(await card(page,'Çekiç Curl').locator('.kq').count(),0);assert.equal(await card(page,'Destekli Barfiks').locator('.kq').count(),0);
     const small=await page.locator('.kq button,.kad').evaluateAll(a=>a.filter(b=>b.offsetHeight<36||b.offsetWidth<36).length);assert.equal(small,0,'36 px altı dokunma hedefi');
     assert.deepEqual(await sug(page,'Dambıl Curl'),S_('5 kg'));
@@ -155,7 +155,7 @@ async function test(name,fn){try{await fn();console.log('✓ '+name);}catch(e){f
     await page.context().close();
     page=await open(program(),{logs:prev('barfiks','30',10),settings:BILINEN});const b=card(page,'Destekli Barfiks');
     assert.deepEqual(await sug(page,'Destekli Barfiks'),S_(null,null,'27,5 kg'));await b.locator('.kad').click();
-    assert.deepEqual(await b.locator('[data-kadv]').allInnerTexts(),['2,5','5','7']);await b.locator('[data-kadv="7"]').click();await ssaved(page,1);
+    assert.deepEqual(await b.locator('[data-kadv]').allInnerTexts(),['1,25','2','2,5','5','7']);await b.locator('[data-kadv="7"]').click();await ssaved(page,1);
     assert.deepEqual(await sug(page,'Destekli Barfiks'),S_(null,null,'23 kg'));await page.context().close();
   });
 
