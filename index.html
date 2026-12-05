@@ -314,7 +314,7 @@ function hzPick(f,v){
 }
 
 // ---------- kademe: salondaki en küçük ağırlık artışı (settings.kademe = {tur:{alet:kg}, hareket:{exId:kg}})
-const KAD_OPT={dambil:[1,2,2.5],bar:[1.25,2.5,5],makine:[1.25,2,2.5,5,7],kablo:[1.25,2,2.5,5]};
+const KAD_OPT={dambil:[1,2,2.5],bar:[1.25,2.5,5],makine:[1.25,2,2.5,5,7,10],kablo:[1.25,2,2.5,5]};
 const KAD_AD={dambil:'dambıl',bar:'bar',makine:'makine',kablo:'kablo'};
 const kadTur=ex=>ex.alet==='destek'?'makine':ex.alet;
 // Sıra: harekete özel → alet türü → programdaki inc → varsayılan (20 kg altı 2, üstü 2,5). tur değeri 0 = "Bilmiyorum".

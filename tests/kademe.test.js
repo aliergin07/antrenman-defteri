@@ -155,7 +155,7 @@ async function test(name,fn){try{await fn();console.log('✓ '+name);}catch(e){f
     await page.context().close();
     page=await open(program(),{logs:prev('barfiks','30',10),settings:BILINEN});const b=card(page,'Destekli Barfiks');
     assert.deepEqual(await sug(page,'Destekli Barfiks'),S_(null,null,'27,5 kg'));await b.locator('.kad').click();
-    assert.deepEqual(await b.locator('[data-kadv]').allInnerTexts(),['1,25','2','2,5','5','7']);await b.locator('[data-kadv="7"]').click();await ssaved(page,1);
+    assert.deepEqual(await b.locator('[data-kadv]').allInnerTexts(),['1,25','2','2,5','5','7','10']);await b.locator('[data-kadv="7"]').click();await ssaved(page,1);
     assert.deepEqual(await sug(page,'Destekli Barfiks'),S_(null,null,'23 kg'));await page.context().close();
   });
 
